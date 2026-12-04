@@ -1,0 +1,66 @@
+#panel {
+  --support-width: 36%;
+  --heading-ink: #FFFFFF;
+  --muted: #B9CBE8;
+  --accent: #A8C5FF;
+  --line: #345481;
+  --problem-mark: #FFBBA9;
+  --solution-mark: var(--mint);
+  --focus: #A8C5FF;
+  border-color: var(--line);
+  background: linear-gradient(145deg, #0A2A66 0, #071630 74%);
+}
+#panel .specialty-panel-head { border: 0; background: transparent; }
+#panel .specialty-challenges { background: #12264D; }
+#panel .specialty-solutions { border-color: #2B8A7A; background: #082938; }
+
+#panel .specialty-panel-head { padding-block: clamp(13px, 2.25vw, 26px); }
+#panel .specialty-panel-head h3 { max-width: 45ch; font-size: clamp(21px, 2.3vw, 30px); text-wrap: pretty; }
+.specialty-cards {
+  display: grid;
+  grid-template-columns: minmax(0, var(--support-width)) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(10px, 1.6vw, 19px);
+  padding: clamp(12px, 2vw, 24px) var(--specialty-pad) 0;
+}
+.specialty-cards :is(.specialty-challenges, .specialty-solutions) { min-width: 0; border: 1px solid var(--line); border-radius: 13px; }
+.specialty-challenges {
+  padding: clamp(11px, 1.5vw, 17px);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 14px;
+}
+.specialty-solutions {
+  padding: clamp(14px, 2.1vw, 25px);
+  background: var(--panel-raised);
+  color: var(--heading-ink);
+  font-size: clamp(16px, 1.5vw, 18px);
+  font-weight: 600;
+}
+.specialty-cards h4 { margin: 0 0 7px; font: 700 14px/1.35 var(--body); }
+.specialty-challenges h4, .specialty-challenges svg { color: var(--problem-mark); }
+.specialty-solutions h4, .specialty-solutions svg { color: var(--solution-mark); }
+.specialty-cards ul { list-style: none; }
+.specialty-cards li { display: flex; align-items: flex-start; gap: 9px; padding-block: 7px; line-height: 1.42; }
+.specialty-cards li + li { border-top: 1px solid var(--line); }
+.specialty-solutions li { padding-block: 10px; }
+.specialty-cards svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  margin-top: 3px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#panel .specialty-action { padding-block: 14px 18px; }
+#panel .specialty-action .btn { max-width: 100%; }
+
+@media (min-width: 701px) {
+  #panel .specialty-action { text-align: right; }
+}
+@media (max-width: 700px) {
+  .specialty-cards { grid-template-columns: minmax(0, 1fr); }
+}

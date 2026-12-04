@@ -1,0 +1,67 @@
+#pain .pain-grid {
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  width: min(100%, 890px);
+  margin-top: clamp(15px, 2.2vw, 28px);
+}
+#pain .pain-grid::before {
+  position: absolute;
+  z-index: -1;
+  inset: 20px auto 27px 19px;
+  border-inline-start: 2px dashed var(--control-line);
+  content: "";
+}
+#pain .pain-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: start;
+  gap: 5px 30px;
+  padding: 13px 14px 13px 0;
+  border: 0;
+  background: transparent;
+}
+#pain .pain-card::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 57px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--canvas);
+  content: "";
+}
+#pain .pain-card .ico {
+  grid-row: span 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  background: #CCF6EA;
+  color: #04543C;
+}
+#pain .pain-card :is(blockquote, figcaption) { grid-column: 2; }
+#pain .pain-card blockquote { font-size: clamp(18px, 1.55vw, 22px); }
+#pain .pain-card figcaption { padding-top: 0; font-size: 15px; line-height: 1.5; }
+
+@media (hover: hover) {
+  #pain .pain-card:hover::before {
+    border-color: var(--control-line);
+    box-shadow: 0 5px 18px var(--frame-shadow);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready #pain .pain-card:not(.revealed) { transform: translateX(12px); }
+  .reveal-ready #pain .pain-card.revealed {
+    transition: opacity 420ms ease var(--reveal-delay, 0ms),
+      transform 500ms cubic-bezier(.2,.8,.2,1) var(--reveal-delay, 0ms);
+  }
+  #pain .pain-card::before { transition: border-color 180ms ease, box-shadow 220ms ease; }
+  #pain .pain-card .ico { transition: transform 190ms ease; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #pain .pain-card:hover .ico { transform: translateY(-2px); }
+}

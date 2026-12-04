@@ -1,0 +1,21 @@
+#team .team-head { gap: clamp(18px, 4vw, 52px); }
+#team .story { border-inline-start: 2px solid var(--mint); padding-inline-start: clamp(14px, 2.5vw, 30px); }
+#team .portrait { justify-self: center; width: min(100%, 250px); }
+#team .portrait img { aspect-ratio: 5 / 4; }
+#team .portrait figcaption { display: grid; gap: 2px; }
+
+@media (min-width: 821px) {
+  #team .team-head { grid-template-columns: minmax(0, .52fr) minmax(0, 1.48fr); }
+  #team .portrait { grid-column: 1; grid-row: 1; }
+  #team .story { grid-column: 2; grid-row: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #team .portrait { transition: box-shadow 230ms ease; }
+  #team .story.revealed .team-intro {
+    --enter-y: 5px;
+    animation: arrive 430ms var(--motion-ease) both;
+  }
+}
+@media (hover: hover) {
+  #team .portrait:hover { box-shadow: 0 0 24px #19d3a226; }
+}
