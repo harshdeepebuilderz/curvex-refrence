@@ -12,14 +12,15 @@
   <link rel="stylesheet" href="calla.css">
   <link rel="stylesheet" href="glass.css">
   <link rel="stylesheet" href="clinic.css">
-  <link rel="stylesheet" href="service-layouts.css">
   <link rel="stylesheet" href="pain-layouts.css">
+  <link rel="stylesheet" href="solutions.css">
   <link rel="stylesheet" href="calculator-layouts.css">
   <link rel="stylesheet" href="specialty-options.css">
   <link rel="stylesheet" href="ownership-layouts.css">
   <link rel="stylesheet" href="portfolio-layouts.css">
   <link rel="stylesheet" href="hero-growth.css">
   <script src="main.js" defer></script>
+  <script src="solutions.js" defer></script>
   <script src="segmented-nav.js" defer></script>
 </head>
 <body>
@@ -58,7 +59,7 @@
       </svg>
     </a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="#services">Services</a><a href="#engine">How it works</a><a href="#specialties">Specialties</a><a href="#work">Work</a><a href="#faq">FAQ</a>
+      <a href="#services">The Problem</a><a href="#engine">How it works</a><a href="#specialties">Specialties</a><a href="#work">Work</a><a href="#faq">FAQ</a>
     </nav>
     <div class="nav-actions">
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" hidden>
@@ -68,7 +69,7 @@
       <a class="btn btn-p nav-book" href="#book">Book a call</a>
       <details class="mobile-menu">
         <summary>Menu</summary>
-        <nav aria-label="Mobile navigation"><a href="#services">Services</a><a href="#engine">How it works</a><a href="#specialties">Specialties</a><a href="#work">Work</a><a href="#faq">FAQ</a><a href="#book">Book a call</a></nav>
+        <nav aria-label="Mobile navigation"><a href="#services">The Problem</a><a href="#engine">How it works</a><a href="#specialties">Specialties</a><a href="#work">Work</a><a href="#faq">FAQ</a><a href="#book">Book a call</a></nav>
       </details>
     </div>
   </div>
@@ -110,39 +111,114 @@
   <button class="strip-toggle" type="button" aria-label="Pause specialties marquee" aria-controls="strip" hidden></button>
 </aside>
 
-<section class="band" id="services">
-  <div class="wrap">
-    <div data-reveal>
-      <p class="kick">What we do</p>
-      <h2>Everything your clinic needs online, from one team.</h2>
+<section class="band clinic-problems" id="services" aria-labelledby="pain-title">
+  <div class="wrap problem-layout" id="pain">
+    <div class="problem-intro" data-stagger>
+      <p class="kick">The Problem</p>
+      <h2 id="pain-title">You trained to treat patients. Not to chase them.</h2>
+      <p>Online visibility and clinic workflows both matter. Addressing them together can help your team respond more effectively.</p>
     </div>
-    <div class="svc service-groups" id="svcGrid" data-stagger></div>
-    <div class="services-callout" data-reveal>
-      <span class="ico" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M10 13a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5M14 11a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></svg>
-      </span>
-      <div>
-        <h3>Need something else?</h3>
-        <p>We also build custom tools and connect the software you already use, like your practice-management system, calendar and payments.</p>
+    <ul class="problem-list" role="list" data-stagger>
+      <li class="problem-row">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a13 13 0 0 1-7-7l2-2-2-5Z"/></svg></span>
+        <div>
+          <h3>Patient calls go unanswered.</h3>
+          <p>Enquiries can get lost in busy inboxes or outside office hours, leaving prospective patients without a response.</p>
+        </div>
+      </li>
+      <li class="problem-row">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4"/></svg></span>
+        <div>
+          <h3>Interested patients need follow-up.</h3>
+          <p>Without timely communication, prospective patients may not schedule a consultation.</p>
+        </div>
+      </li>
+      <li class="problem-row">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg></span>
+        <div>
+          <h3>Disconnected systems make work harder.</h3>
+          <p>Separate tools can add administrative steps and make enquiries harder to track.</p>
+        </div>
+      </li>
+      <li class="problem-row">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm-2 4 6 6"/></svg></span>
+        <div>
+          <h3>Your clinic is hard to find online.</h3>
+          <p>Limited local search visibility makes it harder for patients to discover your practice.</p>
+        </div>
+      </li>
+      <li class="problem-row">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-10 4 4 4m0-4-4 4"/></svg></span>
+        <div>
+          <h3>Missed appointments leave gaps in your schedule.</h3>
+          <p>Without reminders and easy rescheduling, cancellations and no-shows can leave appointment slots unfilled.</p>
+        </div>
+      </li>
+      <li class="problem-row">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h5"/></svg></span>
+        <div>
+          <h3>Complicated booking paths discourage patients.</h3>
+          <p>Slow pages, unclear treatment information or lengthy forms can make it harder to take the next step.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+<section class="band clinic-solutions" id="solutions" aria-labelledby="solutions-title">
+  <div class="wrap">
+    <p class="kick">The Solution</p>
+    <h2 id="solutions-title">Everything your clinic needs online, from one team.</h2>
+    <div class="solution-carousel" role="region" aria-label="Explore Curex services">
+      <div class="solution-stage">
+        <article class="solution-card">
+          <span class="solution-number">01 / 06</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H3zM8 21h8m-4-4v4"/></svg></span>
+          <h3>Healthcare Website Development</h3>
+          <p>Build an SEO-ready clinic website with clear treatment information and straightforward enquiry paths.</p>
+        </article>
+        <article class="solution-card">
+          <span class="solution-number">02 / 06</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm-2 4 6 6"/></svg></span>
+          <h3>Medical SEO & Local Visibility</h3>
+          <p>Improve search visibility through technical SEO, local listings and practice-specific optimization.</p>
+        </article>
+        <article class="solution-card">
+          <span class="solution-number">03 / 06</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h18l-2-5H5L3 9Zm2 0v11h14V9m-9 11v-6h4v6"/></svg></span>
+          <h3>Google Business Profile Management</h3>
+          <p>Monitor profile changes and manage information across clinic locations.</p>
+        </article>
+        <article class="solution-card">
+          <span class="solution-number">04 / 06</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 16l4-5 4 2 5-7"/></svg></span>
+          <h3>Local Ranking Analytics</h3>
+          <p>Track geographic search visibility and benchmark your clinic against nearby competitors.</p>
+        </article>
+        <article class="solution-card">
+          <span class="solution-number">05 / 06</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h4"/></svg></span>
+          <h3>Listings & Citation Services</h3>
+          <p>Maintain consistent business details, build citations and explore profile recovery support.</p>
+        </article>
+        <article class="solution-card">
+          <span class="solution-number">06 / 06</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11a8 8 0 0 1-12 7L3 20l2-5a8 8 0 1 1 16-4Zm-13 0h.01m4 0h.01m4 0h.01"/></svg></span>
+          <h3>AI Chatbot & Lead Qualification</h3>
+          <p>Explore website chat and lead qualification through the eBuilderz SmartBot partner platform.</p>
+        </article>
       </div>
-      <a class="btn btn-outline" href="#book">Ask on the call <span aria-hidden="true">→</span></a>
+      <div class="solution-controls" hidden>
+        <button type="button" data-solution-prev aria-label="Previous service">←</button>
+        <div class="solution-picker">
+          <span data-solution-count></span>
+          <div class="solution-dots" role="group" aria-label="Choose a service"></div>
+        </div>
+        <button type="button" data-solution-next aria-label="Next service">→</button>
+      </div>
+      <p class="solution-status" role="status"></p>
     </div>
   </div>
 </section>
-<div class="wrap clinic-audit" data-reveal>
-  <div class="glass-stage">
-    <figure class="hero-dashboard">
-      <figcaption>Curex local visibility audit</figcaption>
-      <img src="assets/curex-dashboard.webp" width="1637" height="518" alt="Curex audit dashboard showing competitor rankings and local SEO scores" loading="lazy">
-    </figure>
-    <dl class="stage-events">
-      <div><dt>Consult booked</dt><dd>Thu 09:30 · from Instagram ad</dd></div>
-      <div><dt>Reminder confirmed</dt><dd>Patient replied “1” on WhatsApp</dd></div>
-      <div><dt>Missed call → text in 10 s</dt><dd>“Sorry we missed you. Book here”</dd></div>
-      <div><dt>24/7</dt><dd>Your clinic answers, even mid-procedure.</dd></div>
-    </dl>
-  </div>
-</div>
 <section class="band" id="engine">
   <div class="wrap">
     <div data-reveal>
@@ -150,32 +226,6 @@
       <h2 id="engine-title">How it all connects: from first search to repeat visit.</h2>
     </div>
     <ol class="engine" id="engineSteps" role="list" aria-labelledby="engine-title" data-stagger></ol>
-  </div>
-</section>
-<section class="band pain" id="pain" aria-labelledby="pain-title">
-  <div class="wrap">
-    <div data-reveal>
-      <p class="kick">Sound familiar?</p>
-      <h2 id="pain-title">You trained to treat patients.<br><span>Not to chase them.</span></h2>
-    </div>
-    <div class="pain-grid" id="pain-grid" data-stagger>
-      <figure class="pain-card" data-reveal>
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
-        <blockquote>“The phone rang mid-procedure. By the time we called back, she'd booked elsewhere.”</blockquote>
-        <figcaption>Most callers don't leave a voicemail. They call the next clinic.</figcaption>
-      </figure>
-      <figure class="pain-card" data-reveal>
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M10 14l4 4M14 14l-4 4"/></svg></div>
-        <blockquote>“Tuesday, 10 a.m. An empty chair. Again.”</blockquote>
-        <figcaption>Reminders rely on someone remembering. On busy days, nobody does.</figcaption>
-      </figure>
-      <figure class="pain-card" data-reveal>
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l3-3 3 3 5-5"/></svg></div>
-        <blockquote>“We spend thousands on ads. Nobody can tell me which ones bring patients.”</blockquote>
-        <figcaption>Your ads, website and diary don't share data, so nobody sees who booked.</figcaption>
-      </figure>
-    </div>
-    <p class="pain-takeaway" data-reveal>It's not a marketing problem or a tech problem. <strong>It's both, so we fix both.</strong></p>
   </div>
 </section>
 <section class="band" id="leak" aria-labelledby="leak-title">
@@ -367,7 +417,7 @@
       </div>
       <nav class="footer-links" aria-label="Explore Curex">
         <p class="footer-title">Explore</p>
-        <ul role="list"><li><a href="#services">Services</a></li><li><a href="#specialties">Specialties</a></li><li><a href="#work">Work</a></li></ul>
+        <ul role="list"><li><a href="#services">The Problem</a></li><li><a href="#specialties">Specialties</a></li><li><a href="#work">Work</a></li></ul>
       </nav>
       <nav class="footer-links" aria-label="Helpful information">
         <p class="footer-title">Information</p>
