@@ -16,6 +16,7 @@
   margin-inline: 0;
   font-size: clamp(31px, 4vw, 52px);
 }
+.problem-intro h2 span { color: var(--mint-ink); }
 
 .problem-intro > p:last-child {
   max-width: 40ch;
@@ -42,10 +43,10 @@
 .problem-row .ico {
   width: 44px;
   height: 44px;
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--mint-ink) 38%, var(--line));
   border-radius: 12px;
-  background: var(--panel);
-  color: var(--accent);
+  background: color-mix(in srgb, var(--mint) 9%, var(--panel));
+  color: var(--mint-ink);
 }
 
 .problem-row h3 { margin-bottom: 7px; font-size: clamp(18px, 2vw, 24px); }

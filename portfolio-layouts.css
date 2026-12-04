@@ -56,12 +56,12 @@
 .work-testimonial {
   --reveal-y: 8px;
   --reveal-delay: 90ms;
-  margin: 16px 0 0;
-  padding-top: 12px;
+  margin: 23px 0 0;
+  padding-top: 13px;
   border-top: 1px solid var(--line);
 }
-.work-testimonial blockquote { margin: 0; color: var(--heading-ink); }
-.work-testimonial figcaption { margin-top: 4px; color: var(--muted); font-size: 13px; }
+.work-testimonial blockquote { margin: 0; color: var(--heading-ink); font-size: clamp(16px, 2vw, 21px); font-weight: 600; }
+.work-testimonial figcaption { margin-top: 4px; color: var(--muted); font-size: 12px; }
 #work .text-link:is(:hover, :focus-visible) { color: var(--heading-ink); }
 
 @media (prefers-reduced-motion: no-preference) {
