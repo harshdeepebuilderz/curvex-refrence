@@ -146,15 +146,18 @@ body {
     border-radius: inherit;
     background: linear-gradient(108deg, transparent 39%, var(--glass-sweep-edge) 46%, var(--glass-sweep-reflection) 50%, var(--glass-sweep-edge) 54%, transparent 61%) 100% 0 / 300% 100% no-repeat;
     content: "";
+    opacity: 0;
     pointer-events: none;
+    animation: glass-button-sweep 5.5s ease-in-out .4s infinite;
   }
 
-  :where(.btn, button:not(.strip-toggle), .mobile-menu > summary, .faq summary):is(:hover, :focus-visible, :active):not(:disabled, [aria-disabled="true"])::after {
-    animation: glass-button-sweep 650ms ease-out;
+  :where(.btn, button:not(.strip-toggle), .mobile-menu > summary, .faq summary):nth-child(even)::after {
+    animation-delay: 1.25s;
   }
 
   @keyframes glass-button-sweep {
-    from { background-position: 100% 0; }
-    to { background-position: 0% 0; }
+    from { background-position: 100% 0; opacity: 0; }
+    3%, 11% { opacity: 1; }
+    14%, to { background-position: 0% 0; opacity: 0; }
   }
 }

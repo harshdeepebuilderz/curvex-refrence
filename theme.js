@@ -12,10 +12,9 @@
     const toggle = document.getElementById('theme-toggle');
 
     function updateToggle() {
-      const target = root.dataset.theme === 'light' ? 'dark' : 'light';
-      const action = `Switch to ${target} theme`;
-      toggle.setAttribute('aria-label', action);
-      toggle.title = action;
+      const dark = root.dataset.theme === 'dark';
+      toggle.setAttribute('aria-checked', String(dark));
+      toggle.title = `Switch to ${dark ? 'light' : 'dark'} theme`;
     }
 
     toggle.addEventListener('click', () => {

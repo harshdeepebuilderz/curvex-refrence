@@ -65,7 +65,7 @@
 
 @media (min-width: 761px) and (min-height: 560px) {
   #services .problem-intro {
-    --problem-sticky-top: calc(var(--nav-inset) + var(--nav-height) + 24px);
+    --problem-sticky-top: calc(var(--nav-height) + 24px);
     position: sticky;
     top: var(--problem-sticky-top);
     min-block-size: calc(100svh - var(--problem-sticky-top) - 24px);
