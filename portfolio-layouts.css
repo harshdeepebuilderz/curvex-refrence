@@ -62,6 +62,7 @@
 }
 .work-testimonial blockquote { margin: 0; color: var(--heading-ink); font-size: clamp(16px, 2vw, 21px); font-weight: 600; }
 .work-testimonial figcaption { margin-top: 4px; color: var(--muted); font-size: 12px; }
+#work .text-link { color: var(--mint-ink); }
 #work .text-link:is(:hover, :focus-visible) { color: var(--heading-ink); }
 
 @media (prefers-reduced-motion: no-preference) {
