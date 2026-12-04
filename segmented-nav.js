@@ -21,7 +21,7 @@
       currentSection = current;
     }
 
-    const highlight = hoveredLink ?? nav.querySelector('a:focus-visible') ?? current?.link;
+    const highlight = hoveredLink ?? nav.querySelector('a:focus-visible') ?? current?.link ?? sectionLinks[0]?.link;
     const isVisible = Boolean(highlight && nav.offsetWidth);
     nav.toggleAttribute('data-highlight', isVisible);
     if (isVisible) {
