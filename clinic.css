@@ -118,7 +118,7 @@ main .wrap, .site-footer .wrap { width: min(1200px, calc(100% - 2 * var(--page-p
 }
 .hero-grid { text-align: start; }
 .hero .intro { max-width: 680px; }
-.hero .hero-kick { color: #EAF0FF; justify-content: start; }
+.hero .hero-kick { color: var(--mint-ink-on-dark); justify-content: start; }
 .hero h1 { max-width: 16ch; margin-inline: 0; color: var(--white); text-wrap: pretty; }
 .hero .lead { max-width: 51ch; margin-inline: 0; color: #F3F6FB; text-wrap: pretty; }
 .hero .actions { justify-content: start; }

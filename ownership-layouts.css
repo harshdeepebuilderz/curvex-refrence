@@ -1,6 +1,7 @@
 #own {
   background: linear-gradient(115deg, var(--canvas), var(--panel-raised));
 }
+#ownership-title span { color: var(--mint-ink); }
 
 .ownership-comparison {
   display: grid;
@@ -59,7 +60,7 @@
   color: var(--muted);
 }
 
-.ownership-card li span { color: var(--accent); font-weight: 700; }
+.ownership-card li span { color: var(--mint-ink); font-weight: 700; }
 
 .ownership-promises {
   display: flex;
@@ -83,8 +84,7 @@
   font-weight: 600;
 }
 
-.ownership-promises li span { color: var(--mint); }
-[data-theme="light"] .ownership-promises li span { color: #046c54; }
+.ownership-promises li span { color: var(--mint-ink); }
 
 @media (prefers-reduced-motion: no-preference) {
   #own :is(.ownership-card, .ownership-promises li) {

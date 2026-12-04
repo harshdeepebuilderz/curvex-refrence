@@ -95,10 +95,12 @@ if (solutionCarousel) {
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      solutionCarousel.toggleAttribute('data-in-view', visible);
       schedule();
     }, { threshold: .35 }).observe(solutionCarousel);
   } else {
     visible = true;
+    solutionCarousel.setAttribute('data-in-view', '');
     schedule();
   }
 }
