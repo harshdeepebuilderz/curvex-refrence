@@ -273,18 +273,44 @@
     <div class="panel" role="tabpanel" id="panel" tabindex="0" data-reveal></div>
   </div>
 </section>
-<section class="band" id="own">
+<section class="band" id="own" aria-labelledby="ownership-title">
   <div class="wrap">
     <div data-reveal>
-      <p class="kick">Stop renting. Start owning.</p>
-      <h2>Own the system that books your patients.</h2>
-      <p class="lead">Agencies charge every month and keep the keys. We build it once, connect it, and hand it over.</p>
+      <p class="kick">Your Technology. Your Ownership.</p>
+      <h2 id="ownership-title">Choose the right setup for your practice.</h2>
+      <p class="lead">Compare recurring software subscriptions with custom website development. Confirm costs, ownership and support in the project agreement.</p>
     </div>
-    <div class="vs" id="ownership-cards" data-stagger>
-      <div class="col glass" data-reveal="from-left"><div class="vs-head"><h3>Renting</h3><span class="pill">Typical agency</span></div><div id="rent"></div></div>
-      <div class="col own" data-reveal="from-right"><div class="vs-head"><h3>Owning</h3><span class="pill">Curex</span></div><div id="ownList"></div></div>
+    <div class="ownership-comparison" data-stagger>
+      <article class="ownership-card">
+        <header>
+          <h3>Software subscriptions</h3>
+          <span class="ownership-badge">Recurring</span>
+        </header>
+        <ul role="list">
+          <li><span aria-hidden="true">✓</span>Pay for tools according to the subscription terms</li>
+          <li><span aria-hidden="true">✓</span>Choose tools suited to your current workflows</li>
+          <li><span aria-hidden="true">✓</span>Confirm support and included features before purchase</li>
+        </ul>
+      </article>
+      <article class="ownership-card">
+        <header>
+          <h3>Custom development</h3>
+          <span class="ownership-badge">Project-based</span>
+        </header>
+        <ul role="list">
+          <li><span aria-hidden="true">✓</span>Agree on a website scope and project quote</li>
+          <li><span aria-hidden="true">✓</span>Clarify source-code, CMS and hosting access</li>
+          <li><span aria-hidden="true">✓</span>Review ongoing maintenance and handoff terms</li>
+        </ul>
+      </article>
     </div>
-    <ul class="promises" id="promises" role="list" aria-label="Curex commitments" data-stagger></ul>
+    <ul class="ownership-promises" role="list" aria-label="Curex commitments" data-stagger>
+      <li><span aria-hidden="true">✓</span>Fixed price first</li>
+      <li><span aria-hidden="true">✓</span>You own the code</li>
+      <li><span aria-hidden="true">✓</span>Same-day replies</li>
+      <li><span aria-hidden="true">✓</span>BAA available · HIPAA-ready builds</li>
+      <li><span aria-hidden="true">✓</span>Healthcare only</li>
+    </ul>
   </div>
 </section>
 <section class="band" id="work">

@@ -2,7 +2,6 @@
 {
 const tick='<svg aria-hidden="true" class="ok" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>';
 const cross='<svg aria-hidden="true" class="x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>';
-const row=(t,i)=>`<div class="row">${i}<span>${t}</span></div>`;
 const $=id=>document.getElementById(id);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const feedbackAnimations = new WeakMap();
@@ -237,8 +236,11 @@ function selectSpecialty(index) {
   const [name, description, problems, builds] = sp[index];
   panel.innerHTML = `<div class="panel-content">
     <header class="specialty-panel-head">
-      <p>${name}</p>
-      <h3>${description}</h3>
+      <div>
+        <p>${name}</p>
+        <h3>${description}</h3>
+      </div>
+      <a class="btn btn-p specialty-book" href="#book">Book a call for ${name.toLowerCase()} clinics <span aria-hidden="true">↗</span></a>
     </header>
     <div class="specialty-cards">
       <div class="specialty-challenges">
@@ -250,7 +252,6 @@ function selectSpecialty(index) {
         <ul role="list">${builds.map(build => `<li>${tick}<span>${build}</span></li>`).join('')}</ul>
       </div>
     </div>
-    <div class="specialty-action"><a class="btn btn-p" href="#book">Book a call for ${name.toLowerCase()} clinics <span aria-hidden="true">↗</span></a></div>
   </div>`;
   if (previous) animateFeedback(panel.firstElementChild, valueFeedback, 320);
 }
@@ -271,25 +272,6 @@ tabs.addEventListener('keydown', event => {
   tabs.children[next].focus();
 });
 selectSpecialty(0);
-const ownershipRows = [
-  ['A monthly retainer, forever', 'One fixed price to build'],
-  ['They hold your accounts and data', 'Your accounts and data from day one'],
-  ['Reports show clicks, not patients', 'A dashboard of booked patients by source'],
-  ['Leave, and you start from zero', "Stay because it works, not because you're locked in"],
-];
-$('rent').innerHTML = ownershipRows.map(([renting]) => row(renting, cross)).join('');
-$('ownList').innerHTML = ownershipRows.map(([, owning]) => row(owning, tick)).join('');
-const promises = [
-  ['Fixed price first', '<path d="M20 13l-7 7-9-9V4h7z"/><circle cx="8" cy="8" r="1"/>'],
-  ['You own the code', '<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16"/>'],
-  ['Same-day replies', '<path d="M8 21l-5 1 1-5a8 8 0 1 1 4 4z"/><path d="M12 8v4l3 2"/>'],
-  ['BAA available · HIPAA-ready builds', '<path d="M12 22s7-4 7-11V5l-7-3-7 3v6c0 7 7 11 7 11z"/><path d="m9 12 2 2 4-4"/>'],
-  ['Healthcare only', '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>'],
-];
-$('promises').innerHTML = promises.map(([label, icon]) => `<li>
-  <span class="promise-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${icon}</svg></span>
-  <span>${label}</span>
-</li>`).join('');
 
 const moneyFormat = new Intl.NumberFormat('en-GB', {style: 'currency', currency: 'GBP', maximumFractionDigits: 0});
 const missedSlider = $('missed');

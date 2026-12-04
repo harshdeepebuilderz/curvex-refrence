@@ -1,123 +1,123 @@
 #own {
-  --rent-mark: #B33A3A;
-  --own-mark: #046C54;
+  background: linear-gradient(115deg, var(--canvas), var(--panel-raised));
 }
-[data-theme="dark"] #own {
-  --rent-mark: #FFA8A8;
-  --own-mark: #83E3B5;
-}
-#own .vs { grid-template-columns: minmax(0, 1fr); }
-#own .vs .col:not(.own) { padding-block: 10px; }
-#own .vs .own {
-  position: relative;
-  border-color: color-mix(in srgb, var(--own-mark) 65%, var(--line));
-  background: color-mix(in srgb, var(--mint) 10%, var(--canvas));
-}
-#own .vs .own::after {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: 0 0 0 1px rgb(25 211 162 / 48%), 0 0 27px rgb(25 211 162 / 29%);
-  opacity: 0;
-  pointer-events: none;
-  content: "";
-}
-#rent {
+
+.ownership-comparison {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px 14px;
+  gap: clamp(14px, 2vw, 24px);
+  margin-top: clamp(24px, 3vw, 36px);
 }
-#rent .row { padding-block: 3px; border-top: 0; color: var(--muted); font-size: 15px; }
-#rent .x { stroke: var(--rent-mark); }
-#ownList .row { color: var(--heading-ink); font-weight: 600; }
-#ownList .ok { stroke: var(--own-mark); }
 
-#promises {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.55fr) minmax(0, 1fr);
-  gap: 1px;
-  margin-top: 16px;
-  overflow: hidden;
-  border: 1px solid #2F4874;
-  border-radius: 13px;
-  background: #2F4874;
-  list-style: none;
+.ownership-card {
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+  box-shadow: 0 12px 28px var(--frame-shadow);
 }
-#promises li {
+
+.ownership-card:last-child {
+  border-color: color-mix(in srgb, var(--mint) 55%, var(--control-line));
+  background: color-mix(in srgb, var(--mint) 8%, var(--panel));
+}
+
+.ownership-card header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 9px;
-  min-width: 0;
-  padding: 9px clamp(9px, 1.3vw, 15px);
-  background: var(--navy);
-  color: var(--white);
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 20px;
+}
+
+.ownership-card h3 { font-size: clamp(20px, 2.1vw, 26px); }
+.ownership-badge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--panel-raised);
+  color: var(--heading-ink);
   font-size: 13px;
   font-weight: 600;
-  line-height: 1.35;
-}
-.promise-icon {
-  display: grid;
-  width: 29px;
-  height: 29px;
-  flex: 0 0 29px;
-  place-items: center;
-  border-radius: 7px;
-  background: #12336D;
-  color: var(--mint);
-}
-.promise-icon svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
-@media (hover: hover) {
-  #own .vs .own:hover::after { opacity: 1; }
-  #ownList .row:hover .ok { filter: drop-shadow(0 0 4px var(--own-mark)); }
-  #promises li:hover .promise-icon { background: #194970; }
+.ownership-card:last-child .ownership-badge {
+  background: var(--mint);
+  color: var(--navy);
 }
+
+.ownership-card ul {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+}
+
+.ownership-card li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 9px;
+  color: var(--muted);
+}
+
+.ownership-card li span { color: var(--accent); font-weight: 700; }
+
+.ownership-promises {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+  list-style: none;
+}
+
+.ownership-promises li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--heading-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ownership-promises li span { color: var(--mint); }
+[data-theme="light"] .ownership-promises li span { color: #046c54; }
 
 @media (prefers-reduced-motion: no-preference) {
-  #own .vs .own::after { transition: opacity 240ms ease; }
-  #own .vs .own.revealed::after { animation: ownership-glow 900ms ease-out 150ms; }
-  #ownership-cards .col.own { --own-offset: 100ms; }
-  #ownership-cards .row { --row-delay: 30ms; }
-  #ownership-cards .row:nth-child(2) { --row-delay: 90ms; }
-  #ownership-cards .row:nth-child(3) { --row-delay: 150ms; }
-  #ownership-cards .row:nth-child(4) { --row-delay: 210ms; }
-  #ownership-cards .col.revealed .row {
-    animation: ownership-row-in 410ms cubic-bezier(.2,.75,.25,1) calc(var(--own-offset, 0ms) + var(--row-delay)) both;
+  #own :is(.ownership-card, .ownership-promises li) {
+    transition: translate 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
   }
-  #ownership-cards .own.revealed .row .ok {
-    animation: ownership-check-in 360ms ease-out calc(var(--own-offset) + var(--row-delay)) both;
+
+  #own .revealed:is(.ownership-card, .ownership-promises li) {
+    transition: opacity 440ms ease var(--reveal-delay, 0ms),
+      transform 520ms cubic-bezier(.2, .8, .2, 1) var(--reveal-delay, 0ms),
+      translate 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+  }
+
+  .ownership-card.revealed li {
+    animation: ownership-check-reveal 360ms ease-out both;
+    animation-delay: calc(var(--reveal-delay, 0ms) + var(--check-delay, 120ms));
+  }
+  .ownership-card li:nth-child(2) { --check-delay: 185ms; }
+  .ownership-card li:nth-child(3) { --check-delay: 250ms; }
+
+  @keyframes ownership-check-reveal {
+    from { opacity: 0; transform: translateX(-6px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (hover: hover) {
+    #own :is(.ownership-card, .ownership-promises li):hover {
+      translate: 0 -3px;
+      border-color: var(--control-line);
+      box-shadow: 0 10px 24px var(--frame-shadow);
+    }
   }
 }
 
-@keyframes ownership-row-in {
-  from { opacity: .25; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes ownership-check-in {
-  from { transform: scale(.7); }
-  60% { transform: scale(1.16); }
-  to { transform: none; }
-}
-@keyframes ownership-glow {
-  0%, 100% { opacity: 0; }
-  55% { opacity: .85; }
-}
-
-@media (max-width: 900px) {
-  #promises { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #promises li:last-child { grid-column: 1 / -1; }
-}
-@media (max-width: 365px) {
-  #promises { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 460px) {
-  #rent { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 700px) {
+  .ownership-comparison { grid-template-columns: minmax(0, 1fr); }
 }
