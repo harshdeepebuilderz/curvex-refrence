@@ -23,12 +23,39 @@
   <script src="segmented-nav.js" defer></script>
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position: absolute">
+  <defs>
+    <clipPath id="logo-icon-clip">
+      <rect width="100" height="100" rx="24"/>
+    </clipPath>
+    <g id="logo-arrow">
+      <path d="M43 57 77 23" fill="none" stroke="var(--logo-tile)" stroke-width="16" stroke-linecap="round"/>
+      <path d="M87 13 66.5 16.5 83.5 33.5Z" fill="var(--logo-tile)" stroke="var(--logo-tile)" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M43 57 74 26" fill="none" stroke="#19D3A2" stroke-width="10" stroke-linecap="round"/>
+      <path d="M87 13 66.5 16.5 83.5 33.5Z" fill="#19D3A2" stroke="#19D3A2" stroke-width="2" stroke-linejoin="round"/>
+    </g>
+    <symbol id="logo-icon" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="24" fill="var(--logo-tile)"/>
+      <rect x="30" y="26" width="26" height="62" rx="6" fill="var(--logo-cross)"/>
+      <rect x="12" y="44" width="62" height="26" rx="6" fill="var(--logo-cross)"/>
+    </symbol>
+  </defs>
+</svg>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="nav-inner">
-    <a class="logo" href="#top">
+    <a class="logo logo-link" href="#top">
       <img class="logo-dark" src="assets/curex-logo-reversed.svg" alt="Curex Marketing" width="172" height="48">
       <img class="logo-light" src="assets/curex-logo.svg" alt="Curex Marketing" width="172" height="48">
+      <svg class="logo-motion" viewBox="0 0 100 100" aria-hidden="true">
+        <use href="#logo-icon"/>
+        <g clip-path="url(#logo-icon-clip)">
+          <g class="logo-arrow-track">
+            <use href="#logo-arrow"/>
+            <use href="#logo-arrow" x="-100" y="100"/>
+          </g>
+        </g>
+      </svg>
     </a>
     <nav class="nav-links" aria-label="Main navigation">
       <a href="#services">Services</a><a href="#engine">How it works</a><a href="#specialties">Specialties</a><a href="#work">Work</a><a href="#faq">FAQ</a>
@@ -322,9 +349,18 @@
   <div class="wrap">
     <div class="footer-grid" data-stagger>
       <div class="footer-brand">
-        <a class="footer-home" href="#top">
+        <a class="footer-home logo-link" href="#top">
           <img class="footer-logo footer-logo-dark" src="assets/curex-logo-reversed.svg" alt="Curex Marketing" width="172" height="48">
           <img class="footer-logo footer-logo-light" src="assets/curex-logo.svg" alt="Curex Marketing" width="172" height="48">
+          <svg class="logo-motion" viewBox="0 0 100 100" aria-hidden="true">
+            <use href="#logo-icon"/>
+            <g clip-path="url(#logo-icon-clip)">
+              <g class="logo-arrow-track">
+                <use href="#logo-arrow"/>
+                <use href="#logo-arrow" x="-100" y="100"/>
+              </g>
+            </g>
+          </svg>
         </a>
         <p class="footer-tagline">Marketing, tech &amp; automation for clinics.</p>
         <p>A venture of eBuilderz Infotech.</p>
