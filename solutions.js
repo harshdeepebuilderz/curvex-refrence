@@ -5,7 +5,6 @@ if (solutionCarousel) {
   const cards = [...stage.querySelectorAll('.solution-card')];
   const controls = solutionCarousel.querySelector('.solution-controls');
   const picker = solutionCarousel.querySelector('.solution-dots');
-  const count = solutionCarousel.querySelector('[data-solution-count]');
   const status = solutionCarousel.querySelector('.solution-status');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let selected = 0;
@@ -41,7 +40,6 @@ if (solutionCarousel) {
       card.setAttribute('aria-hidden', String(offset !== 0));
       dots[position].setAttribute('aria-pressed', String(offset === 0));
     });
-    count.textContent = cards[selected].querySelector('.solution-number').textContent;
     if (announce) status.textContent = cards[selected].querySelector('h3').textContent;
     schedule();
   }

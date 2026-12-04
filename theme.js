@@ -3,7 +3,7 @@
   const storageKey = 'curex-clinic-theme';
 
   try {
-    if (localStorage.getItem(storageKey) === 'dark') root.dataset.theme = 'dark';
+    if (localStorage.getItem(storageKey) === 'light') root.dataset.theme = 'light';
   } catch {
     // The theme still works when storage is unavailable.
   }
