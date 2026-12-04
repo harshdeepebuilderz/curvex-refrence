@@ -10,11 +10,13 @@
   --panel-raised: #193866;
   --control-line: #7893BC;
   --line: #365485;
-  border-color: var(--line);
+  border-color: color-mix(in srgb, var(--mint) 25%, var(--line));
   background:
     radial-gradient(ellipse at 78% 48%, rgb(25 211 162 / 11%), transparent 50%),
     radial-gradient(ellipse at 95% 100%, rgb(25 211 162 / 13%), transparent 53%),
-    linear-gradient(120deg, #10234C, #071328);
+    linear-gradient(120deg, rgb(16 35 76 / 92%), rgb(7 19 40 / 95%));
+  box-shadow: inset 0 1px rgb(171 243 228 / 24%), 0 12px 30px var(--frame-shadow);
+  backdrop-filter: blur(12px);
 }
 .calc-dark .calc-control input[type=range] { --accent: var(--mint); }
 .calc-dark .calc-control input::-webkit-slider-thumb { background: var(--mint); }
@@ -25,10 +27,12 @@
   --muted: #3E4C69;
   --accent: var(--navy);
   --focus: var(--navy);
+  position: relative;
   margin: clamp(9px, 1.45vw, 19px);
   border: 1px solid #A0E6CC;
   border-radius: 12px;
-  background: #DFF9F2;
+  background: linear-gradient(140deg, rgb(240 255 251 / 96%), rgb(207 247 236 / 94%));
+  box-shadow: inset 0 1px rgb(255 255 255 / 75%), 0 10px 22px rgb(5 15 42 / 18%);
 }
 .calc.calc-dark .result .fine { border-top: 1px dashed #7391C5; }
 .calc.calc-dark .result .btn {
@@ -38,6 +42,19 @@
   box-shadow: 0 8px 26px rgb(0 139 112 / 32%);
 }
 .calc.calc-dark .result .btn:hover { background: var(--mint-hover); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .calc.calc-dark .result.revealed::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(110deg, transparent 42%, rgb(255 255 255 / 85%) 50%, transparent 58%) 100% 0 / 280% 100% no-repeat;
+    opacity: 0;
+    pointer-events: none;
+    content: "";
+    animation: glass-card-sweep 900ms var(--motion-ease) 180ms both;
+  }
+}
 
 .calc.calc-dark .calc-estimate {
   width: 100%;

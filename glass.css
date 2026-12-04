@@ -160,4 +160,10 @@ body {
     3%, 11% { opacity: 1; }
     14%, to { background-position: 0% 0; opacity: 0; }
   }
+
+  @keyframes glass-card-sweep {
+    from { background-position: 100% 0; opacity: 0; }
+    22%, 65% { opacity: .42; }
+    to { background-position: 0% 0; opacity: 0; }
+  }
 }
