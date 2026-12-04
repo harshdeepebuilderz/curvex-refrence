@@ -7,6 +7,42 @@ const $=id=>document.getElementById(id);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const feedbackAnimations = new WeakMap();
 
+const heroVideo = $('clinic-hero-video');
+const heroVideoToggle = $('hero-video-toggle');
+
+function playHeroVideo() {
+  if (!heroVideo.hasAttribute('src')) heroVideo.src = heroVideo.dataset.src;
+  heroVideo.play().catch(() => {});
+}
+
+function syncHeroVideo() {
+  if (reducedMotion.matches) {
+    heroVideo.pause();
+    heroVideo.hidden = true;
+    heroVideoToggle.hidden = true;
+  } else {
+    playHeroVideo();
+  }
+}
+
+heroVideo.addEventListener('playing', () => {
+  if (reducedMotion.matches) return;
+  heroVideo.hidden = false;
+  heroVideoToggle.hidden = false;
+  heroVideoToggle.textContent = 'Pause video';
+});
+heroVideo.addEventListener('pause', () => { heroVideoToggle.textContent = 'Play video'; });
+heroVideo.addEventListener('error', () => {
+  heroVideo.hidden = true;
+  heroVideoToggle.hidden = true;
+});
+heroVideoToggle.addEventListener('click', () => {
+  if (heroVideo.paused) playHeroVideo();
+  else heroVideo.pause();
+});
+reducedMotion.addEventListener('change', syncHeroVideo);
+syncHeroVideo();
+
 function animateFeedback(element, keyframes, duration = 260) {
   if (reducedMotion.matches || !element.animate) return;
   feedbackAnimations.get(element)?.cancel();

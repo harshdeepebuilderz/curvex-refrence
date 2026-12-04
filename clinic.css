@@ -118,13 +118,13 @@ main .wrap, .site-footer .wrap { width: min(1200px, calc(100% - 2 * var(--frame-
   overflow: clip;
   background: var(--navy);
 }
-.clinic-hero-photo, .hero::before {
+.clinic-hero-photo, .clinic-hero-video, .hero::before {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
-.clinic-hero-photo {
+.clinic-hero-photo, .clinic-hero-video {
   z-index: -2;
   object-fit: cover;
   object-position: 72% 44%;
@@ -150,6 +150,21 @@ main .wrap, .site-footer .wrap { width: min(1200px, calc(100% - 2 * var(--frame-
 }
 .hero .btn-outline:hover { background: #12336D; }
 .hero .btn:focus-visible { outline-color: var(--white); }
+.hero-video-toggle {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: 16px;
+  inset-block-end: 8px;
+  min-height: 30px;
+  padding-inline: 10px;
+  border: 1px solid #7391C5;
+  border-radius: 8px;
+  background: #0B1530;
+  color: var(--white);
+  font: 600 12px/1.2 var(--body);
+  cursor: pointer;
+}
+.hero-video-toggle:focus-visible { outline-color: var(--white); }
 
 .hero-proof {
   display: flex;
@@ -438,6 +453,6 @@ main .wrap, .site-footer .wrap { width: min(1200px, calc(100% - 2 * var(--frame-
   .site-frame { border-radius: 18px; }
   .hero, [data-theme="light"] .hero { min-height: 0; padding-block: 110px 32px; }
   .hero::before { background: linear-gradient(90deg, rgb(11 21 48 / 93%), rgb(10 42 102 / 71%)); }
-  .clinic-hero-photo { object-position: 70% center; }
+  .clinic-hero-photo, .clinic-hero-video { object-position: 70% center; }
   .svc { grid-template-columns: minmax(0, 1fr); }
 }
