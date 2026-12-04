@@ -1,4 +1,3 @@
-.hero, [data-theme="light"] .hero { padding-block-end: 112px; }
 .hero-growth {
   position: absolute;
   z-index: 0;
@@ -12,26 +11,60 @@
 .hero-growth .growth-line, .hero-growth .growth-tip {
   fill: none;
   stroke: var(--mint);
-  stroke-width: 3.25px;
+  stroke-width: 4px;
   stroke-linecap: round;
   stroke-linejoin: round;
   filter: drop-shadow(0 0 5px #19d3a2c9);
 }
+.growth-sparks { display: none; }
 
 @media (max-width: 1099px) {
-  .hero, [data-theme="light"] .hero { padding-block-end: 95px; }
   .hero-growth { height: 86px; }
-  .hero-growth .growth-line, .hero-growth .growth-tip { stroke-width: 5px; }
+  .hero-growth .growth-line, .hero-growth .growth-tip { stroke-width: 6px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-growth .growth-line {
-    animation: draw-growth 1450ms cubic-bezier(.55,.1,.28,1) 170ms both;
+  .hero-growth {
+    --growth-cycle: 4600ms;
+    --growth-delay: 170ms;
+    animation: fade-growth var(--growth-cycle) linear var(--growth-delay) infinite both;
   }
-  .hero-growth .growth-tip { animation: reveal-growth-detail 200ms ease-out 1610ms both; }
+  .hero-growth .growth-line {
+    animation: draw-growth var(--growth-cycle) cubic-bezier(.55,.1,.28,1) var(--growth-delay) infinite both;
+  }
+  .hero-growth .growth-tip {
+    animation: reveal-growth-detail var(--growth-cycle) ease-out var(--growth-delay) infinite both;
+  }
+  .growth-sparks {
+    display: block;
+    filter: drop-shadow(0 0 3px #459aff8c);
+  }
+  .growth-spark {
+    fill: #6db6ff;
+    animation: scatter-growth-spark var(--growth-cycle) ease-out
+      calc(var(--growth-delay) + var(--spark-delay)) infinite both;
+  }
+  .growth-spark:nth-child(3n) { fill: #398aff; }
+  .growth-spark:nth-child(7n) { fill: #c0e5ff; }
+  .hero-growth[data-offscreen],
+  .hero-growth[data-offscreen] :is(.growth-line, .growth-tip, .growth-spark) {
+    animation-play-state: paused;
+  }
   @keyframes draw-growth {
     from { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
-    99% { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
-    to { stroke-dasharray: none; stroke-dashoffset: 0; }
+    32% { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+    33%, to { stroke-dasharray: none; stroke-dashoffset: 0; }
   }
-  @keyframes reveal-growth-detail { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes reveal-growth-detail {
+    from, 33% { opacity: 0; }
+    38%, to { opacity: 1; }
+  }
+  @keyframes fade-growth {
+    from, 84% { opacity: 1; }
+    95%, to { opacity: 0; }
+  }
+  @keyframes scatter-growth-spark {
+    from { opacity: 0; transform: translate(0, 0); }
+    4% { opacity: var(--spark-opacity); }
+    22%, to { opacity: 0; transform: translate(var(--spark-x), var(--spark-y)); }
+  }
 }

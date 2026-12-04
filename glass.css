@@ -128,3 +128,33 @@ body {
   .service { display: flex; }
   .service .ico { flex: 0 0 43px; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(.btn, button:not(.strip-toggle), .mobile-menu > summary, .faq summary) {
+    position: relative;
+    --glass-sweep-reflection: rgb(255 255 255 / 38%);
+    --glass-sweep-edge: rgb(146 210 255 / 14%);
+  }
+
+  [data-theme="light"] :where(.btn-outline, button:not(.strip-toggle), .mobile-menu > summary, .faq summary) {
+    --glass-sweep-edge: rgb(31 94 255 / 16%);
+  }
+
+  :where(.btn, button:not(.strip-toggle), .mobile-menu > summary, .faq summary)::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(108deg, transparent 39%, var(--glass-sweep-edge) 46%, var(--glass-sweep-reflection) 50%, var(--glass-sweep-edge) 54%, transparent 61%) 100% 0 / 300% 100% no-repeat;
+    content: "";
+    pointer-events: none;
+  }
+
+  :where(.btn, button:not(.strip-toggle), .mobile-menu > summary, .faq summary):is(:hover, :focus-visible, :active):not(:disabled, [aria-disabled="true"])::after {
+    animation: glass-button-sweep 650ms ease-out;
+  }
+
+  @keyframes glass-button-sweep {
+    from { background-position: 100% 0; }
+    to { background-position: 0% 0; }
+  }
+}

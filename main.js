@@ -8,37 +8,23 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const feedbackAnimations = new WeakMap();
 
 const heroVideo = $('clinic-hero-video');
-const heroVideoToggle = $('hero-video-toggle');
-
-function playHeroVideo() {
-  if (!heroVideo.hasAttribute('src')) heroVideo.src = heroVideo.dataset.src;
-  heroVideo.play().catch(() => {});
-}
 
 function syncHeroVideo() {
   if (reducedMotion.matches) {
     heroVideo.pause();
     heroVideo.hidden = true;
-    heroVideoToggle.hidden = true;
-  } else {
-    playHeroVideo();
+    return;
   }
+  if (!heroVideo.hasAttribute('src')) heroVideo.src = heroVideo.dataset.src;
+  heroVideo.play().catch(() => {});
 }
 
 heroVideo.addEventListener('playing', () => {
   if (reducedMotion.matches) return;
   heroVideo.hidden = false;
-  heroVideoToggle.hidden = false;
-  heroVideoToggle.textContent = 'Pause video';
 });
-heroVideo.addEventListener('pause', () => { heroVideoToggle.textContent = 'Play video'; });
 heroVideo.addEventListener('error', () => {
   heroVideo.hidden = true;
-  heroVideoToggle.hidden = true;
-});
-heroVideoToggle.addEventListener('click', () => {
-  if (heroVideo.paused) playHeroVideo();
-  else heroVideo.pause();
 });
 reducedMotion.addEventListener('change', syncHeroVideo);
 syncHeroVideo();
@@ -93,6 +79,37 @@ document.documentElement.addEventListener('pointerleave', hideSpotlight);
 window.addEventListener('blur', hideSpotlight);
 finePointer.addEventListener('change', hideSpotlight);
 reducedMotion.addEventListener('change', hideSpotlight);
+
+const growthArrow = document.querySelector('.hero-growth');
+const growthLine = growthArrow.querySelector('.growth-line');
+const sparkTrail = growthArrow.querySelector('.growth-sparks');
+const growthLength = growthLine.getTotalLength();
+const sparks = document.createDocumentFragment();
+const sparkCount = 108;
+
+for (let index = 0; index < sparkCount; index++) {
+  const progress = (index + Math.random()) / sparkCount;
+  const point = growthLine.getPointAtLength(growthLength * progress);
+  const spark = document.createElementNS(growthArrow.namespaceURI, 'circle');
+  spark.classList.add('growth-spark');
+  spark.setAttribute('cx', point.x + (Math.random() - .5) * 15);
+  spark.setAttribute('cy', point.y + Math.random() * 13 - 3);
+  spark.setAttribute('r', .55 + Math.random() * 1.65);
+  // Stagger sparks from the base to the tip during the arrow's first 1.5 seconds.
+  spark.style.setProperty('--spark-delay', `${90 + 1410 * progress}ms`);
+  spark.style.setProperty('--spark-opacity', .25 + Math.random() * .6);
+  spark.style.setProperty('--spark-x', `${(Math.random() - .5) * 24}px`);
+  spark.style.setProperty('--spark-y', `${7 + Math.random() * 17}px`);
+  sparks.append(spark);
+}
+sparkTrail.append(sparks);
+
+if ('IntersectionObserver' in window) {
+  const growthObserver = new IntersectionObserver(([entry]) => {
+    growthArrow.toggleAttribute('data-offscreen', !entry.isIntersecting);
+  });
+  growthObserver.observe(growthArrow);
+}
 
 const marquee = document.querySelector('.specialty-strip');
 const marqueeTrack = $('strip');
