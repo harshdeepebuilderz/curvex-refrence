@@ -1,3 +1,28 @@
+#specialties .tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+#specialties .tab {
+  min-height: 44px;
+  padding: 8px 18px;
+  border-color: var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  cursor: pointer;
+}
+
+#specialties .tab:hover { background: var(--panel-raised); }
+#specialties .tab[aria-selected="true"] {
+  border-color: var(--mint);
+  background: var(--mint);
+  color: var(--navy);
+}
+
 #panel {
   --support-width: 36%;
   --heading-ink: #FFFFFF;
@@ -14,28 +39,37 @@
 #panel .specialty-challenges { background: #12264D; }
 #panel .specialty-solutions { border-color: #2B8A7A; background: #082938; }
 
-#panel .specialty-panel-head { padding-block: clamp(13px, 2.25vw, 26px); }
+#panel .specialty-panel-head {
+  display: grid;
+  gap: 16px 24px;
+  align-items: center;
+  padding-block: clamp(13px, 2.25vw, 26px);
+}
+#panel .specialty-book { justify-self: start; max-width: 100%; }
 #panel .specialty-panel-head h3 { max-width: 45ch; font-size: clamp(21px, 2.3vw, 30px); text-wrap: pretty; }
 .specialty-cards {
   display: grid;
   grid-template-columns: minmax(0, var(--support-width)) minmax(0, 1fr);
-  align-items: start;
+  align-items: stretch;
   gap: clamp(10px, 1.6vw, 19px);
-  padding: clamp(12px, 2vw, 24px) var(--specialty-pad) 0;
+  padding: clamp(12px, 2vw, 24px) var(--specialty-pad) var(--specialty-pad);
 }
-.specialty-cards :is(.specialty-challenges, .specialty-solutions) { min-width: 0; border: 1px solid var(--line); border-radius: 13px; }
+.specialty-cards :is(.specialty-challenges, .specialty-solutions) {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  font-size: clamp(16px, 1.5vw, 18px);
+  font-weight: 600;
+}
 .specialty-challenges {
   padding: clamp(11px, 1.5vw, 17px);
   background: var(--panel);
   color: var(--muted);
-  font-size: 14px;
 }
 .specialty-solutions {
   padding: clamp(14px, 2.1vw, 25px);
   background: var(--panel-raised);
   color: var(--heading-ink);
-  font-size: clamp(16px, 1.5vw, 18px);
-  font-weight: 600;
 }
 .specialty-cards h4 { margin: 0 0 7px; font: 700 14px/1.35 var(--body); }
 .specialty-challenges h4, .specialty-challenges svg { color: var(--problem-mark); }
@@ -55,12 +89,36 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-#panel .specialty-action { padding-block: 14px 18px; }
-#panel .specialty-action .btn { max-width: 100%; }
-
-@media (min-width: 701px) {
-  #panel .specialty-action { text-align: right; }
+@media (min-width: 900px) {
+  #panel .specialty-panel-head { grid-template-columns: minmax(0, 1fr) auto; }
+  #panel .specialty-book { justify-self: end; }
 }
 @media (max-width: 700px) {
   .specialty-cards { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #specialties .tab {
+    transition: background-color 180ms ease, border-color 180ms ease,
+      color 180ms ease, transform 180ms ease;
+  }
+
+  #specialties .tab:hover { transform: translateY(-2px); }
+  #panel .specialty-book span {
+    display: inline-block;
+    transition: transform 220ms ease;
+  }
+  #panel .specialty-book:is(:hover, :focus-visible) span { transform: translate(2px, -2px); }
+
+  #panel .specialty-panel-head,
+  #panel .specialty-cards > div {
+    animation: specialty-enter 360ms cubic-bezier(.2, .8, .2, 1) both;
+  }
+  #panel .specialty-cards > .specialty-challenges { animation-delay: 55ms; }
+  #panel .specialty-cards > .specialty-solutions { animation-delay: 110ms; }
+
+  @keyframes specialty-enter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 }
