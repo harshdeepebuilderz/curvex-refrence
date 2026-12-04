@@ -99,15 +99,15 @@ $('engineSteps').innerHTML = engine.map(([title, description, , icon], index) =>
   </li>`).join('');
 
 function animatePatientJourney() {
-  if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
+  if (!('IntersectionObserver' in window)) return;
 
   const timeline = $('engineSteps');
   const steps = Array.from(timeline.children);
-  const visibleSteps = new Set();
   const travelTime = 440;
   const holdTime = 180;
-  let nextIndex = 0;
-  let traveling = false;
+  let inView = false;
+  let timer;
+  let current = null;
   let target = null;
 
   function positionSignal() {
@@ -117,41 +117,46 @@ function animatePatientJourney() {
     timeline.style.setProperty('--journey-position', `${position}px`);
   }
 
-  function advance() {
-    const next = steps[nextIndex];
-    if (traveling || !next || reducedMotion.matches) return;
-    if (!visibleSteps.has(next) && next.getBoundingClientRect().bottom > 0) return;
+  function reset() {
+    clearTimeout(timer);
+    current = target = null;
+    timeline.classList.remove('flow-ready', 'flow-reset');
+    timeline.style.removeProperty('--journey-position');
+    for (const step of steps) step.classList.remove('is-current', 'is-visited');
+  }
 
-    traveling = true;
-    target = next;
+  function advance(index) {
+    target = steps[index];
     positionSignal();
-    window.setTimeout(() => {
-      steps[nextIndex - 1]?.classList.remove('is-current');
-      next.classList.add('is-current', 'is-visited');
-      nextIndex += 1;
-      if (nextIndex === steps.length) {
-        observer.disconnect();
-        return;
+    timer = window.setTimeout(() => {
+      current?.classList.remove('is-current');
+      current = target;
+      current.classList.add('is-current', 'is-visited');
+      if (index + 1 < steps.length) {
+        timer = window.setTimeout(() => advance(index + 1), holdTime);
+      } else {
+        timer = window.setTimeout(start, 1000);
       }
-      window.setTimeout(() => {
-        traveling = false;
-        advance();
-      }, holdTime);
     }, travelTime);
   }
 
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting && entry.intersectionRatio >= .35) visibleSteps.add(entry.target);
-      else visibleSteps.delete(entry.target);
-    }
-    advance();
-  }, { threshold: .35 });
+  function start() {
+    reset();
+    if (!inView || reducedMotion.matches) return;
+    timeline.classList.add('flow-ready', 'flow-reset');
+    timer = window.setTimeout(() => {
+      timeline.classList.remove('flow-reset');
+      advance(0);
+    }, 180);
+  }
 
   timeline.style.setProperty('--journey-travel-time', `${travelTime}ms`);
-  timeline.classList.add('flow-ready');
-  for (const step of steps) observer.observe(step);
-  new ResizeObserver(positionSignal).observe(timeline);
+  new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= .2;
+    start();
+  }, { threshold: .2 }).observe(timeline);
+  reducedMotion.addEventListener('change', start);
+  if ('ResizeObserver' in window) new ResizeObserver(positionSignal).observe(timeline);
 }
 
 animatePatientJourney();
