@@ -164,6 +164,36 @@ main > .band + .band { border-top: 1px solid var(--line); }
   backdrop-filter: blur(18px);
 }
 .logo, .footer-logo { width: 172px; }
+.logo-link {
+  position: relative;
+  --logo-tile: #fff;
+  --logo-cross: #0a2a66;
+}
+[data-theme="light"] .logo-link {
+  --logo-tile: #0a2a66;
+  --logo-cross: #fff;
+}
+.logo-motion {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  /* The icon occupies the first 100 units of the 343.5-unit logo SVG. */
+  width: calc(100% * 100 / 343.5);
+  height: auto;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logo-link > img { clip-path: inset(0 0 0 calc(100% * 100 / 343.5)); }
+  .logo-link .logo-motion { display: block; }
+  .logo-link .logo-arrow-track {
+    animation: logo-arrow-loop 1s cubic-bezier(.45, 0, .55, 1) infinite;
+  }
+}
+@keyframes logo-arrow-loop {
+  to { transform: translate(100px, -100px); }
+}
 .nav .logo { flex: none; width: 160px; }
 .nav .logo-light, .theme-toggle .theme-moon { display: none; }
 [data-theme="light"] .nav .logo-dark, [data-theme="light"] .theme-toggle .theme-sun { display: none; }

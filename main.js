@@ -134,36 +134,6 @@ if ('IntersectionObserver' in window) {
   marquee.classList.add('is-in-view');
 }
 
-const svcs=[
- ['Websites','Fast, mobile-first clinic websites built to book consultations.','Design, development, hosting, landing pages','<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>'],
- ['Patient & staff apps','iOS and Android apps for booking, aftercare and your team.','Patient apps, staff apps, portals','<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>'],
- ['CRMs & dashboards','Custom CRMs that track every lead and patient by source.','Lead pipelines, revenue and ad dashboards','<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>'],
- ['Booking & workflow automation','Booking, reminders, intake forms and follow-ups that run themselves.','WhatsApp/SMS reminders, missed-call text, digital forms','<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18m-12 5 2 2 4-4"/>'],
- ['AI receptionist & chat','Answers enquiries and books patients 24/7, even mid-procedure.','Website chat, call answering, WhatsApp bot','<path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.2A8.4 8.4 0 1 1 21 11.5z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/>'],
- ['Instagram & social','Reels and content that build trust before the first visit.','Strategy, reels, posting, community','<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>'],
- ['Ads','Meta and Google ads tracked to booked patients, not clicks.','Campaigns, landing pages, privacy-safe tracking','<path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/>'],
- ['SEO & AI search','Show up on Google, Maps and in AI answers for your treatments.','Local SEO, content, Google Business Profile','<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>']
-];
-
-const serviceGroups = [
-  ['Websites & search', [0, 7]],
-  ['Booking & replies', [4, 3]],
-  ['Practice operations', [2, 1]],
-  ['Ads & social', [6, 5]],
-];
-
-function renderService(index) {
-  const [name, summary, details, icon] = svcs[index];
-  return `<article class="service">
-    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">${icon}</svg></span>
-    <div><h3>${name}</h3><p>${summary}</p><small>${details}</small></div>
-  </article>`;
-}
-
-$('svcGrid').innerHTML = serviceGroups.map(([title, indexes]) => `<div class="service-group" role="group" aria-label="${title}">
-  <p class="service-group-title">${title}</p>
-  ${indexes.map(renderService).join('')}
-</div>`).join('');
 
 const engine=[
  ['Found','Patients find you on Google, AI search and Instagram.',['SEO','Ads','Reels'],'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>'],
@@ -182,15 +152,15 @@ $('engineSteps').innerHTML = engine.map(([title, description, , icon], index) =>
   </li>`).join('');
 
 function animatePatientJourney() {
-  if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
+  if (!('IntersectionObserver' in window)) return;
 
   const timeline = $('engineSteps');
   const steps = Array.from(timeline.children);
-  const visibleSteps = new Set();
   const travelTime = 440;
   const holdTime = 180;
-  let nextIndex = 0;
-  let traveling = false;
+  let inView = false;
+  let timer;
+  let current = null;
   let target = null;
 
   function positionSignal() {
@@ -200,41 +170,46 @@ function animatePatientJourney() {
     timeline.style.setProperty('--journey-position', `${position}px`);
   }
 
-  function advance() {
-    const next = steps[nextIndex];
-    if (traveling || !next || reducedMotion.matches) return;
-    if (!visibleSteps.has(next) && next.getBoundingClientRect().bottom > 0) return;
+  function reset() {
+    clearTimeout(timer);
+    current = target = null;
+    timeline.classList.remove('flow-ready', 'flow-reset');
+    timeline.style.removeProperty('--journey-position');
+    for (const step of steps) step.classList.remove('is-current', 'is-visited');
+  }
 
-    traveling = true;
-    target = next;
+  function advance(index) {
+    target = steps[index];
     positionSignal();
-    window.setTimeout(() => {
-      steps[nextIndex - 1]?.classList.remove('is-current');
-      next.classList.add('is-current', 'is-visited');
-      nextIndex += 1;
-      if (nextIndex === steps.length) {
-        observer.disconnect();
-        return;
+    timer = window.setTimeout(() => {
+      current?.classList.remove('is-current');
+      current = target;
+      current.classList.add('is-current', 'is-visited');
+      if (index + 1 < steps.length) {
+        timer = window.setTimeout(() => advance(index + 1), holdTime);
+      } else {
+        timer = window.setTimeout(start, 1000);
       }
-      window.setTimeout(() => {
-        traveling = false;
-        advance();
-      }, holdTime);
     }, travelTime);
   }
 
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting && entry.intersectionRatio >= .35) visibleSteps.add(entry.target);
-      else visibleSteps.delete(entry.target);
-    }
-    advance();
-  }, { threshold: .35 });
+  function start() {
+    reset();
+    if (!inView || reducedMotion.matches) return;
+    timeline.classList.add('flow-ready', 'flow-reset');
+    timer = window.setTimeout(() => {
+      timeline.classList.remove('flow-reset');
+      advance(0);
+    }, 180);
+  }
 
   timeline.style.setProperty('--journey-travel-time', `${travelTime}ms`);
-  timeline.classList.add('flow-ready');
-  for (const step of steps) observer.observe(step);
-  new ResizeObserver(positionSignal).observe(timeline);
+  new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= .2;
+    start();
+  }, { threshold: .2 }).observe(timeline);
+  reducedMotion.addEventListener('change', start);
+  if ('ResizeObserver' in window) new ResizeObserver(positionSignal).observe(timeline);
 }
 
 animatePatientJourney();

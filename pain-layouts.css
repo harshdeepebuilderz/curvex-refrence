@@ -1,67 +1,76 @@
-#pain .pain-grid {
-  position: relative;
-  isolation: isolate;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-  width: min(100%, 890px);
-  margin-top: clamp(15px, 2.2vw, 28px);
+#services.clinic-problems {
+  background: linear-gradient(115deg, var(--canvas), var(--panel-raised));
 }
-#pain .pain-grid::before {
-  position: absolute;
-  z-index: -1;
-  inset: 20px auto 27px 19px;
-  border-inline-start: 2px dashed var(--control-line);
-  content: "";
-}
-#pain .pain-card {
-  position: relative;
-  isolation: isolate;
+
+#services .problem-layout {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
   align-items: start;
-  gap: 5px 30px;
-  padding: 13px 14px 13px 0;
-  border: 0;
-  background: transparent;
+  gap: clamp(32px, 7vw, 96px);
+  padding-top: 0;
 }
-#pain .pain-card::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 0 57px;
+
+#services .problem-intro { text-align: start; }
+#services .problem-intro h2 {
+  max-width: 17ch;
+  margin-inline: 0;
+  font-size: clamp(31px, 4vw, 52px);
+}
+
+.problem-intro > p:last-child {
+  max-width: 40ch;
+  margin-top: 20px;
+  color: var(--muted);
+}
+
+.problem-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.problem-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(13px, 2vw, 25px);
+  padding: clamp(18px, 2vw, 26px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.problem-row .ico {
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: var(--canvas);
-  content: "";
+  background: var(--panel);
+  color: var(--accent);
 }
-#pain .pain-card .ico {
-  grid-row: span 2;
-  width: 40px;
-  height: 40px;
-  border-radius: 9px;
-  background: #CCF6EA;
-  color: #04543C;
-}
-#pain .pain-card :is(blockquote, figcaption) { grid-column: 2; }
-#pain .pain-card blockquote { font-size: clamp(18px, 1.55vw, 22px); }
-#pain .pain-card figcaption { padding-top: 0; font-size: 15px; line-height: 1.5; }
 
-@media (hover: hover) {
-  #pain .pain-card:hover::before {
-    border-color: var(--control-line);
-    box-shadow: 0 5px 18px var(--frame-shadow);
-  }
-}
+.problem-row h3 { margin-bottom: 7px; font-size: clamp(18px, 2vw, 24px); }
+.problem-row p { color: var(--muted); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .reveal-ready #pain .pain-card:not(.revealed) { transform: translateX(12px); }
-  .reveal-ready #pain .pain-card.revealed {
-    transition: opacity 420ms ease var(--reveal-delay, 0ms),
-      transform 500ms cubic-bezier(.2,.8,.2,1) var(--reveal-delay, 0ms);
+  .reveal-ready .clinic-problems [data-reveal].revealed {
+    transition: opacity 720ms cubic-bezier(.22, 1, .36, 1),
+      transform 720ms cubic-bezier(.22, 1, .36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
   }
-  #pain .pain-card::before { transition: border-color 180ms ease, box-shadow 220ms ease; }
-  #pain .pain-card .ico { transition: transform 190ms ease; }
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  #pain .pain-card:hover .ico { transform: translateY(-2px); }
+@media (max-width: 760px) {
+  #services .problem-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 761px) and (min-height: 560px) {
+  #services .problem-intro {
+    --problem-sticky-top: calc(var(--nav-inset) + var(--nav-height) + 24px);
+    position: sticky;
+    top: var(--problem-sticky-top);
+    min-block-size: calc(100svh - var(--problem-sticky-top) - 24px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
 }

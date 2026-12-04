@@ -374,6 +374,7 @@ main .wrap, .site-footer .wrap { width: min(1200px, calc(100% - 2 * var(--page-p
       linear-gradient(var(--mint), var(--mint)) center top / 2px calc(100% - 7px) no-repeat;
     transition: height var(--journey-travel-time) cubic-bezier(.35,.05,.28,1);
   }
+  #engine .engine.flow-reset::after { transition: none; }
   .reveal-ready #engine .step.revealed .step-marker {
     transition: background-color 180ms ease, color 180ms ease, box-shadow 220ms ease;
   }
