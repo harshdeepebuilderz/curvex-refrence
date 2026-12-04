@@ -339,6 +339,47 @@ patientSlider.addEventListener('input', () => updateEstimate(true));
 updateEstimate();
 drawCalendar();
 
+const workProjects = $('featured-projects');
+const workCount = workProjects.children.length;
+if (workCount > 1) {
+  const workCarousel = workProjects.closest('.work-carousel');
+  const workPosition = workCarousel.querySelector('.work-position');
+  let workIndex = 0;
+  let workScrollTimer;
+
+  function showWorkPosition(index) {
+    workIndex = index;
+    const label = `Project ${index + 1} of ${workCount}`;
+    if (workPosition.textContent !== label) workPosition.textContent = label;
+  }
+
+  workCarousel.setAttribute('data-carousel-ready', '');
+  workPosition.hidden = false;
+  showWorkPosition(0);
+
+  workCarousel.querySelectorAll('[data-work-step]').forEach(arrow => {
+    arrow.disabled = false;
+    arrow.addEventListener('click', () => {
+      clearTimeout(workScrollTimer);
+      const target = workIndex + Number(arrow.dataset.workStep);
+      const index = (target + workCount) % workCount;
+      showWorkPosition(index);
+      workProjects.scrollTo({
+        left: index * workProjects.clientWidth,
+        behavior: reducedMotion.matches || target !== index ? 'auto' : 'smooth'
+      });
+    });
+  });
+
+  workProjects.addEventListener('scroll', () => {
+    clearTimeout(workScrollTimer);
+    workScrollTimer = setTimeout(() => {
+      const index = Math.round(workProjects.scrollLeft / workProjects.clientWidth);
+      if (index >= 0 && index < workCount) showWorkPosition(index);
+    }, 120);
+  }, { passive: true });
+}
+
 const mobileMenu = document.querySelector('.mobile-menu');
 mobileMenu.addEventListener('click', event => {
   if (event.target.closest('a')) mobileMenu.open = false;

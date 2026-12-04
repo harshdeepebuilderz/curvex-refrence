@@ -313,34 +313,46 @@
     </ul>
   </div>
 </section>
-<section class="band" id="work">
-  <div class="wrap">
-    <div class="work-grid">
-      <div class="work-copy" data-reveal="from-left">
-        <p class="kick">Featured work · Beverly Hills, US</p>
-        <h2>Beverly Hills Hair Restoration, rebuilt around one action: booking a consult.</h2>
-        <div class="pts" data-stagger>
-          <div><b>Consult-first pages.</b> Every page leads to one booking step.</div>
-          <div><b>Mobile-first speed.</b> Built for the phone patients look on first.</div>
-          <div><b>SEO-safe move.</b> Redirects mapped before launch to protect rankings.</div>
-        </div>
-        <a class="text-link" href="https://beverlyhillshr.com/">Visit Beverly Hills Hair Restoration <span aria-hidden="true">↗</span></a>
-      </div>
-      <figure class="case-mockup" data-reveal="from-right">
-        <div class="case-devices">
-          <div class="case-device case-tablet">
-            <img src="assets/bhhr-tablet.jpg" alt="Beverly Hills Hair Restoration homepage on tablet" width="820" height="1050" loading="lazy" decoding="async">
-          </div>
-          <div class="case-device case-laptop">
-            <img src="assets/bhhr-laptop.jpg" alt="Beverly Hills Hair Restoration homepage on desktop" width="1366" height="840" loading="lazy" decoding="async">
-          </div>
-          <div class="case-device case-phone">
-            <img src="assets/bhhr-phone.jpg" alt="Beverly Hills Hair Restoration homepage on phone" width="390" height="810" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <figcaption>Beverly Hills Hair Restoration on desktop, tablet, and mobile</figcaption>
-      </figure>
+<section class="band" id="work" aria-label="Featured work">
+  <div class="wrap work-carousel">
+    <div class="work-navigation" role="group" aria-label="Browse featured projects">
+      <button class="work-arrow" type="button" data-work-step="-1" aria-label="Previous project" aria-controls="featured-projects" disabled><span aria-hidden="true">←</span></button>
+      <button class="work-arrow" type="button" data-work-step="1" aria-label="Next project" aria-controls="featured-projects" disabled><span aria-hidden="true">→</span></button>
     </div>
+    <div class="work-projects" id="featured-projects">
+      <div class="work-grid">
+        <div class="work-copy" data-reveal="from-left">
+          <p class="kick">Featured work · Beverly Hills, US</p>
+          <h2>Beverly Hills Hair Restoration, rebuilt around one action: booking a consult.</h2>
+          <div class="pts" data-stagger>
+            <div><b>Consult-first pages.</b> Every page leads to one booking step.</div>
+            <div><b>Mobile-first speed.</b> Built for the phone patients look on first.</div>
+            <div><b>SEO-safe move.</b> Redirects mapped before launch to protect rankings.</div>
+          </div>
+          <a class="text-link" href="https://beverlyhillshr.com/">Visit Beverly Hills Hair Restoration <span aria-hidden="true">↗</span></a>
+          <figure class="work-testimonial" data-reveal>
+            <!-- Replace this placeholder with the approved owner quote and attribution. -->
+            <blockquote>“The clinic owner’s quote will appear here.”</blockquote>
+            <figcaption>Clinic owner testimonial · Placeholder</figcaption>
+          </figure>
+        </div>
+        <figure class="case-mockup" data-reveal="from-right">
+          <div class="case-devices">
+            <div class="case-device case-tablet">
+              <img src="assets/bhhr-tablet.jpg" alt="Beverly Hills Hair Restoration homepage on tablet" width="820" height="1050" loading="lazy" decoding="async">
+            </div>
+            <div class="case-device case-laptop">
+              <img src="assets/bhhr-laptop.jpg" alt="Beverly Hills Hair Restoration homepage on desktop" width="1366" height="840" loading="lazy" decoding="async">
+            </div>
+            <div class="case-device case-phone">
+              <img src="assets/bhhr-phone.jpg" alt="Beverly Hills Hair Restoration homepage on phone" width="390" height="810" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption>Beverly Hills Hair Restoration on desktop, tablet, and mobile</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="work-position" role="status" hidden></p>
   </div>
 </section>
 <section class="band" id="team" aria-labelledby="team-title">
